@@ -96,30 +96,45 @@ int biggest(int* main_input, int array_length) {
 
 
 int* exercise_2(int *main_input, int array_length, int* ptresult, const int MaxNr) {
-    *ptresult = 0;
+
     long long int x=0;
+    long long int ixj;
     long int sum;
     long long int* sum_div=calloc(MaxNr,sizeof(long long int));
+    //printf("\n%lld\n",*sum_div+2);
     if (sum_div == NULL) {
         printf("Eroare la alocare memorie!\n");
         exit(1);
     }
-    printf("sum_div address is %p\n",sum_div);
+    printf("array length %d\n",array_length);
 
     int sq=sqrt(MaxNr);
+    //printf("Mergem pana la  %d\n",sq);
+    for (int i=1; i<=MaxNr; i++) {
+        for (int j=1; j<=MaxNr; j++) {
+            ixj=i*j;
 
-    for (int i=1; i<sq+1; i++) {
-        for (int j=1; j<sq+1; j++) {
-            if (j<i) {    // aici
-                sum_div[i*j]=sum_div[i*j]+i*i+j*j;
+            if (ixj>MaxNr) {
+                break;
             }
             if (i==j) {
-                sum_div[i*j]=sum_div[i*j]+i*i;
+                sum_div[ixj]=sum_div[ixj]+i*i;
             }
+            if (j<i) {    // aici
+                sum_div[ixj]=sum_div[ixj]+i*i+j*j;
+                //if (ixj==5949) printf("f");
+            }
+
+            //if (ixj==5949) printf("Pentru 5949 divizorii sunt %d %d\n", i,j);
+
+            // printf("sum_div:%lld\n",sum_div[i*j]);
+            // printf("i*j %d\n",i*j);
+            // printf("j %d\n",j);
+
         }
     }
 
-
+   *ptresult = 0;
     for (int p=0; p<array_length; p++) {
         x=sum_div[main_input[p]];
         sum=0;
@@ -127,7 +142,7 @@ int* exercise_2(int *main_input, int array_length, int* ptresult, const int MaxN
             sum=sum+x%10;
             x=x/10;
         }
-        printf("Numarul %d are suma divizorilor %lld si suma cifrelor divizorilor este %ld\n",main_input[p], sum_div[main_input[p]], sum);
+        //printf("Numarul %d are suma patratelor divizorilor %lld si suma cifrelor divizorilor este %ld\n",main_input[p], sum_div[main_input[p]], sum);
         if (sum%2==0) {
             *ptresult=*ptresult+1;
         }
