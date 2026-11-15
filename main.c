@@ -96,10 +96,11 @@ int biggest(int* main_input, int array_length) {
 
 int* exercise_2(int *main_input, int array_length, int* ptresult, const int MaxNr) {
 
-    long long int x=0;
-    long long int ixj;
-    long int sum;
-    long long int* sum_div=calloc(MaxNr,sizeof(long long int));
+    unsigned long long int x=0;
+    unsigned long long int ixj;
+    unsigned long long int sum;
+    unsigned long long int i,j;
+    unsigned long long int* sum_div=calloc(MaxNr+1,sizeof(long long int));
     //printf("\n%lld\n",*sum_div+2);
     if (sum_div == NULL) {
         printf("Eroare la alocare memorie!\n");
@@ -108,23 +109,25 @@ int* exercise_2(int *main_input, int array_length, int* ptresult, const int MaxN
     printf("array length %d\n",array_length);
 
     int sq=sqrt(MaxNr);
-    //printf("Mergem pana la  %d\n",sq);
-    for (int i=1; i<=MaxNr; i++) {
-        for (int j=1; j<=MaxNr; j++) {
+    printf("Mergem pana la  %d\n",MaxNr);
+    for (i=1; i<=MaxNr; i++) {
+        for (j=1; j<=MaxNr; j++) {
             ixj=i*j;
+            ////////////////printf("%d %d\n", i,j);
 
             if (ixj>MaxNr) {
                 break;
             }
             if (i==j) {
                 sum_div[ixj]=sum_div[ixj]+i*i;
+                ///printf("Pentru %d divizorii sunt %d %d\n", ixj, i,j);
             }
-            if (j<i) {    // aici
+            if (j<i) {    // regula pri care facem suma doar divizorilor unici, eliminand duplicatii
                 sum_div[ixj]=sum_div[ixj]+i*i+j*j;
                 //if (ixj==5949) printf("f");
             }
 
-            //if (ixj==5949) printf("Pentru 5949 divizorii sunt %d %d\n", i,j);
+            ///if (ixj==5949) printf("Pentru 5949 divizorii sunt %d %d\n", i,j);
 
             // printf("sum_div:%lld\n",sum_div[i*j]);
             // printf("i*j %d\n",i*j);
@@ -141,7 +144,13 @@ int* exercise_2(int *main_input, int array_length, int* ptresult, const int MaxN
             sum=sum+x%10;
             x=x/10;
         }
-        //printf("Numarul %d are suma patratelor divizorilor %lld si suma cifrelor divizorilor este %ld\n",main_input[p], sum_div[main_input[p]], sum);
+        //printf("Numarul %d are suma patratelor divizorilor %llu si suma cifrelor divizorilor este %lu\n",main_input[p], sum_div[main_input[p]], sum);
+        //printf("%llu",sum_div[547593]);
+
+        //printf("\n%llu",sum_div[1000000]);
+
+        //printf("\n%d",main_input[p]);
+
         if (sum%2==0) {
             *ptresult=*ptresult+1;
         }
@@ -153,49 +162,81 @@ int* exercise_2(int *main_input, int array_length, int* ptresult, const int MaxN
 
 
 
-int* exercise_3(int *main_input, int array_length, int* ptresult) {
-    int check_bad_array = 0;
-    *ptresult = 0;
+int* exercise_3(int *main_input, int array_length, int* ptresult,const int MaxNr) {
+    unsigned long long int x=0;
+    unsigned long long int ixj;
+    unsigned long long int sum;
+    unsigned long long int i,j;
+    unsigned long long int* sum_div=calloc(MaxNr+1,sizeof(long long int));
+    //printf("\n%lld\n",*sum_div+2);
+    if (sum_div == NULL) {
+        printf("Eroare la alocare memorie!\n");
+        exit(1);
+    }
+    printf("array length %d\n",array_length);
 
-    for (int i = 0; i < array_length; i++) {
-        int check_nr = main_input[i];
-        long long div_sum = 0;
-        int try_divide = 1;
-        int final_sum = 0;
+    int sq=sqrt(MaxNr);
+    printf("Mergem pana la  %d\n",MaxNr);
+    for (i=1; i<=MaxNr; i++) {
+        for (j=1; j<=MaxNr; j++) {
+            ixj=i*j;
+            ////////////////printf("%d %d\n", i,j);
 
-        while (try_divide * try_divide <= check_nr) {
-            if (check_nr % try_divide == 0) {
-                div_sum = div_sum + (long long)try_divide * try_divide;
-
-                if (try_divide * try_divide != check_nr) {
-                    int match = check_nr / try_divide;
-                    div_sum = div_sum + (long long)match * match;
-                }
+            if (ixj>MaxNr) {
+                break;
             }
-            try_divide += 1;
-        }
+            if (i==j) {
+                sum_div[ixj]=sum_div[ixj]+i*i;
+                ///printf("Pentru %d divizorii sunt %d %d\n", ixj, i,j);
+            }
+            if (j<i) {    // regula pri care facem suma doar divizorilor unici, eliminand duplicatii
+                sum_div[ixj]=sum_div[ixj]+i*i+j*j;
+                //if (ixj==5949) printf("f");
+            }
 
-        while (div_sum != 0) {
-            final_sum = final_sum + div_sum % 10;
-            div_sum = div_sum / 10;
-        }
+            ///if (ixj==5949) printf("Pentru 5949 divizorii sunt %d %d\n", i,j);
 
-        if (final_sum % 2 != 0) {
-            check_bad_array += 1;
+            // printf("sum_div:%lld\n",sum_div[i*j]);
+            // printf("i*j %d\n",i*j);
+            // printf("j %d\n",j);
+
+        }
+    }
+
+    *ptresult = 0;
+    int maxResult=0;
+    for (int p=0; p<array_length; p++) {
+        x=sum_div[main_input[p]];
+        sum=0;
+        while (x!=0) {
+            sum=sum+x%10;
+            x=x/10;
+        }
+        //printf("Numarul %d are suma patratelor divizorilor %llu si suma cifrelor divizorilor este %lu\n",main_input[p], sum_div[main_input[p]], sum);
+        //printf("%llu",sum_div[547593]);
+
+        //printf("\n%llu",sum_div[1000000]);
+
+        //printf("\n%d",main_input[p]);
+
+        if (sum%2!=0) {
+            maxResult=maxResult+1;
+            if (maxResult>*ptresult) {
+                *ptresult=maxResult;
+            }
+
         }
         else {
-            if (check_bad_array > *ptresult) {
-                *ptresult = check_bad_array;
+            if (maxResult>*ptresult) {
+                *ptresult=maxResult;
+
+                printf("ptresult:%d\n",*ptresult);
             }
-            check_bad_array = 0;
+            maxResult=0;
         }
     }
 
-
-    if (check_bad_array > *ptresult) {
-        *ptresult = check_bad_array;
-    }
-
+    free(sum_div);
     return ptresult;
 }
 
@@ -210,7 +251,6 @@ int main() {
 
     const char file_in[]="bunrau.in";//change to "bunrau.in" for pbinfo ..//
     const char file_out[]="bunrau.out";
-
 
     int* ptresult = malloc(sizeof(int));
 
@@ -249,7 +289,7 @@ int main() {
             ptresult = exercise_2(main_input, array_length, ptresult, MaxNr);
             break;
         case 3:
-            ptresult = exercise_3(main_input, array_length, ptresult);
+            ptresult = exercise_3(main_input, array_length, ptresult,MaxNr);
             break;
         default:
             return -1;
