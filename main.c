@@ -279,11 +279,12 @@ int main() {
 
     }
 
-    int Max=biggest(main_input, array_length);
+
 
     switch (exercise_number) {
         case 1:
-            ptresult = exercise_1(main_input, array_length, ptresult,Max);
+            int Max=biggest(main_input, array_length);
+            ptresult = exercise_1(main_input, array_length, ptresult, Max);
             break;
         case 2:
             ptresult = exercise_2(main_input, array_length, ptresult, MaxNr);
