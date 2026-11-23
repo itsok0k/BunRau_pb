@@ -5,9 +5,9 @@
 
 
 int* ciur_nou(int Max,int* mainTable) {
-
-    for (int i=2; i<Max; i++) {
-        mainTable[i-2] = i;
+    int i;
+    for (i=0; i<=Max; i++) {
+        mainTable[i] = i+2;
     }
 
     int multiple=0;
@@ -15,7 +15,6 @@ int* ciur_nou(int Max,int* mainTable) {
     int p=0;
     int y;
     int sqMax=sqrt(Max)+1;
-
 
     while (try_number <= sqMax) {
         //aceeasi chestie ca patratul sau sqrt
@@ -25,6 +24,7 @@ int* ciur_nou(int Max,int* mainTable) {
 
         while (multiple <= Max) {
             multiple=try_number*y;
+
 
             mainTable[multiple-2]=-1;
             y=y+1;
@@ -52,7 +52,7 @@ int* exercise_1(int *main_input, int array_length, int *ptresult, int Max) {
             Max=Max+1;
         }
 
-        int* mainTable=malloc(sizeof(int)*(Max-1));
+        int* mainTable=malloc(sizeof(int)*(Max+1));
         *ptresult=2;
 
         ciur_nou(Max, mainTable); // change mainTable name if uncommented up
@@ -306,8 +306,8 @@ int main() {
 
     clock_t stop = clock();
 
-    float duration =(stop - start) ;
-    printf("\nmiliseconds taken: %f",duration);
+    float duration = (float)(stop - start) / CLOCKS_PER_SEC * 1000.0f;
+    printf("\nmiliseconds taken: %.3f \n", duration);
 
     return 0;
 }
